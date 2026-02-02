@@ -1,0 +1,81 @@
+.header{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem;
+    position: fixed;
+    width: 100%;
+    height: 90px;
+    z-index: 10;
+}
+
+.header-bg{
+    /* මෙන්න මෙතන තමයි වැරැද්ද තිබුනේ. 0.8.5 වෙනුවට 0.85 දැම්මා */
+    background-color: rgba(0, 0, 0, 0.6); 
+    transition: all 0.5s ease-in-out;
+}
+
+.header a{
+    text-decoration: none;
+}
+
+.nav-menu{ 
+    display: flex;
+}
+
+.nav-menu li{
+    padding: 0 1rem;
+}
+
+.nav-menu li a{
+    font-size: 1.2rem;
+    font-weight: 500;
+    text-decoration: none;
+    color:white;
+}
+
+.navbar a {
+  text-decoration: none; 
+  color: rgb(255, 255, 255); 
+}
+
+.hamburger{
+    display: none;
+    cursor: pointer;
+}
+
+/* Mobile View */
+@media screen and (max-width: 768px) {
+    .nav-menu{
+       flex-direction: column;
+       justify-content: center;
+       align-items: center;
+       width: 100%;
+       height: 100vh;
+       background-color: rgba(0, 0, 0, 0.9);
+       position: absolute;
+       top: 0;
+       left: -100%;
+       
+       /* z-index එක -3 තිබ්බොත් සමහර වෙලාවට Hero Image එකට යටින් හැංගෙන්න පුළුවන්. 
+          ඒ නිසා මම ඒක 10 වගේ අගයක් කළා නම් වඩා හොඳයි. */
+       z-index: 10; 
+       
+       transition: all 0.3s ease-in-out;
+    }
+
+    .nav-menu.active{
+        left: 0;
+    }
+
+    .nav-menu li{
+        padding: 2rem 0;
+    }   
+    .nav-menu li a{
+        font-size: 2rem;
+    }
+    .hamburger{
+        display: initial; 
+        z-index: 20; 
+    }
+}
